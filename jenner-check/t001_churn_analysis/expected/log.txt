@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock rows standing in for the MIS445 Telco workbook that PROC IMPORT read */
+5          data WORK.IMPORT;
+6          	input CHURN AGE TENURE GENDER ED INCOME;
+7          	datalines;
+68         ;
+69         run;
+NOTE: DATA WORK.IMPORT
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.IMPORT has 60 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         PROC FREQ;
+72         	TABLES CHURN;
+73         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+74
+75         PROC REG;
+76         	MODEL CHURN = AGE TENURE GENDER ED INCOME;
+77         RUN;
+78
+79         ods graphics / reset width=6.4in height=4.8in imagemap;
+80
+81         proc sort data=WORK.IMPORT out=_HistogramTaskData;
+NOTE: PROC REG data=WORK.IMPORT
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+82         	by churn;
+83         run;
+NOTE: PROC SORT data=WORK.IMPORT
+
+NOTE: There were 60 observations read from the data set WORK.IMPORT.
+NOTE: The data set WORK._HISTOGRAMTASKDATA has 60 observations and 6 variables.
+NOTE: PROC SORT statement used.
+84
+85         proc sgplot data=_HistogramTaskData;
+86         	by churn;
+87         	histogram age /;
+88         	yaxis grid;
+89         run;
+NOTE: PROC SGPLOT data=WORK._HISTOGRAMTASKDATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+90
+91         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+92
+93         proc datasets library=WORK noprint;
+94         	delete _HistogramTaskData;
+95         	run;
+96
+97         PROC CONTENTS DATA=WORK.IMPORT; RUN;
+NOTE: PROC DATASETS library=WORK
+
+NOTE: Deleting WORK._HISTOGRAMTASKDATA (memtype=DATA).
+NOTE: PROC CONTENTS data=WORK.IMPORT
+
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_churn_analysis",
+  "source_file": "Churn Analysis.sas",
+  "source_blob_sha": "58211bf9c6943561460e614191629246428f77b3",
+  "source_commit": "91d57f72a2e3ddfdb33a987cb5c742e7ef625ad1",
+  "notes": "PROC FREQ, PROC REG and per-churn SGPLOT histogram of age; PROC IMPORT of the xlsx workbook replaced by a 60-row datalines step with the same variable names; analysis steps as written (SAS Studio web_drop/open_table macro calls omitted)."
+}
